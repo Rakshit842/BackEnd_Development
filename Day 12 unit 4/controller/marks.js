@@ -17,7 +17,6 @@ const showMarks = async (req,res)=>{
     }
 }
 
-
 const createMarks = async(req,res)=>{
     try{
         const {name, marks} = req.body
