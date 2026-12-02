@@ -34,7 +34,6 @@ const signup = async (req,res)=>{
                 message:'internal server error',
                 success:false
             })
-
     }
 }
 
