@@ -5,7 +5,7 @@ const showMarks = async (req,res)=>{
         const marks = await marks.find()
 
         return res.status(200).json({
-            message: "marks dound successfully,,",
+            message: "marks found successfully,,",
             success:true
         })
 
