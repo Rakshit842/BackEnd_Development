@@ -45,7 +45,7 @@ const login = async(req,res)=>{
             return res.status(404).json({
                 message: 'data not found for login',
                 success: false
-            })
+            }) 
         }
         
         let user = await User.findOne({email})
