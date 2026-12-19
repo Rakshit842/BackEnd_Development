@@ -58,20 +58,55 @@
 // }
 // readFile()
 
-import express from 'express';
+// import express from 'express';
 
-const app = express();
+// const app = express();
 
-const students = [
-    {id:1, name: "aman", course: "BCA"},
-    {id:2, name: "aryan", course: "BCA"},
-    {id:3, name: "ankit", course: "BCA"}
-]
+// const students = [
+//     {id:1, name: "aman", course: "BCA"},
+//     {id:2, name: "aryan", course: "BCA"},
+//     {id:3, name: "ankit", course: "BCA"}
+// ]
 
-app.get('/students', (req, res) => {
-    res.status(200).json(students)
-})
+// app.get('/students', (req, res) => {
+//     res.status(200).json(students)
+// })
 
-app.listen(3000, ()=>{
-    console.log("server running at port 3000")
-})
+// app.listen(3000, ()=>{
+//     console.log("server running at port 3000")
+// })
+
+import fs from 'fs';
+
+// Create and write file
+fs.writeFile("students.txt", "Rahul - BCA\n", (err) => {
+
+    if (err) throw err;
+
+    console.log("File created and written");
+
+    // Append content
+    fs.appendFile("students.txt", "Aman - BCA\n", (err) => {
+
+        if (err) throw err;
+
+        console.log("Content appended");
+
+        // Read file
+        fs.readFile("students.txt", "utf8", (err, data) => {
+
+            if (err) throw err;
+
+            console.log("File Content:");
+            console.log(data);
+
+            // Delete file
+            fs.unlink("students.txt", (err) => {
+
+                if (err) throw err;
+
+                console.log("File deleted");
+            });
+        });
+    });
+});
